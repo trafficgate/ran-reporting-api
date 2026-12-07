@@ -20,7 +20,7 @@ vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --diff   #
 php scripts/fake_report_generator.php                # regenerate tests/data/signature-orders.csv
 ```
 
-CI runs PHPUnit 11 on PHP 8.2–8.5 with both `prefer-lowest` and `prefer-stable`, so dependency changes must work at the lowest allowed versions (Guzzle 7.8, league/csv 9.27). A separate workflow runs php-cs-fixer on every push and auto-commits fixes, another runs PHPStan, and a `coverage` job in `run-tests.yml` reports pcov coverage in the job summary.
+CI runs PHPUnit 11 or 12 on PHP 8.2–8.5 (PHPUnit 12 needs PHP 8.3, so `prefer-stable` resolves 11 on 8.2 and 12 on 8.3 and newer) with both `prefer-lowest` and `prefer-stable`, so dependency changes must work at the lowest allowed versions (Guzzle 7.8, league/csv 9.27). A separate workflow runs php-cs-fixer on every push and auto-commits fixes, another runs PHPStan, and a `coverage` job in `run-tests.yml` reports pcov coverage in the job summary.
 
 PHPStan must stay clean without a baseline or ignore comments. Fix the types instead, for example with `array<...>` docblocks and `@throws`. The one exception is a test that passes a wrong type on purpose to prove the `TypeError`, which carries a targeted `@phpstan-ignore` with the reason.
 
