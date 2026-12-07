@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Changed
+
+- Development dependency: PHPUnit `^11.0` => `^11.0|^12.0`. PHPUnit 12 needs PHP 8.3 or newer, so PHP 8.2 keeps resolving PHPUnit 11. No runtime code changed.
+
 ## [3.0.0] - 2026-10-16
 
 ### Added
